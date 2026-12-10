@@ -12,7 +12,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if ! command -v agent-device >/dev/null 2>&1; then
-  echo "agent-device is not installed. Install it with: npm install -g agent-device" >&2
+  echo "agent-device is not installed. Install it with: npm install -g agent-device && agent-device plugins add @agent-device/replay" >&2
   exit 1
 fi
 

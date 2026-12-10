@@ -6,7 +6,8 @@ This repository is also a working proof of concept for automated, cloud-ready mo
 
 - **agent-device smoke test:** an end-to-end test that drives the app like a user. It finds buttons and fields by their accessibility labels, logs in, buys one share and checks the portfolio. It runs on a local simulator, or on a cloud simulator through the agent-device proxy.
 - **native-sim cloud preview:** builds the app on a GitHub-hosted macOS runner and streams the iOS Simulator to a browser, so a reviewer can see a running build without owning a Mac.
-- **Continuous integration:** the type check, lint and unit tests run on every push. The iOS smoke test runs on every pull request.
+- **e2e tests:** the same smoke test ported step for step to [e2e](https://e2e.com), whose mobile engine is built on agent-device. See [e2e/README.md](e2e/README.md) for a line-by-line comparison.
+- **Continuous integration:** the type check, lint and unit tests run on every push. The iOS smoke test and the e2e suite run on every pull request.
 
 ## Demo
 
@@ -21,7 +22,8 @@ This repository is also a working proof of concept for automated, cloud-ready mo
 | [StockSim/](StockSim/) | The React Native app, its unit tests, the smoke test and the CI workflows' app code. |
 | [StockSim/README.md](StockSim/README.md) | Full app documentation: features, project structure, testing and smoke test details. |
 | [StockSim/docs/SETUP.md](StockSim/docs/SETUP.md) | Step-by-step installation guide, from a fresh Mac to a running app, with troubleshooting. |
-| [.github/workflows/](.github/workflows/) | `ci.yml` (checks on every push) and `smoke-ios.yml` (iOS smoke test on pull requests), plus the native-sim workflow. |
+| [e2e/](e2e/) | The e2e suite, starting with the ported smoke test. Has its own `package.json`, so it never changes the app's dependencies. |
+| [.github/workflows/](.github/workflows/) | `ci.yml` (checks on every push), `smoke-ios.yml` (agent-device smoke test on pull requests) and `e2e-ios.yml` (e2e suite on pull requests), plus the native-sim workflow. |
 
 Branch `main` holds only the initial empty commit. The app lives on `stock-trading-app`, which is proposed for merge in pull request #1.
 

@@ -1,0 +1,3 @@
+node_modules/
+# Reports, traces and videos from e2e runs
+.e2e/

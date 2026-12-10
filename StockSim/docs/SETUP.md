@@ -46,7 +46,10 @@ Install the missing pieces:
 ```bash
 brew install cocoapods gh
 npm install -g agent-device native-sim
+agent-device plugins add @agent-device/replay
 ```
+
+The last line adds agent-device's replay plugin, which the smoke test needs since agent-device 0.22.0.
 
 If `brew` is not installed, install it from [brew.sh](https://brew.sh).
 
