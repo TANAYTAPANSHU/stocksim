@@ -1,0 +1,20 @@
+{
+  "name": "stocksim-e2e",
+  "private": true,
+  "description": "e2e tests for the StockSim iOS app, starting with the agent-device smoke test ported to e2e.",
+  "scripts": {
+    "doctor": "e2e doctor --target ios",
+    "test:ios": "e2e run --target ios",
+    "test:ios:ci": "e2e run --target ios --reporter list,junit",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": "^22.22.3 || >=24.8.0"
+  },
+  "devDependencies": {
+    "@e2e-dev/mobile": "^0.13.1",
+    "@types/node": "^24.19.5",
+    "e2e": "^0.26.1",
+    "typescript": "^6.0.3"
+  }
+}
