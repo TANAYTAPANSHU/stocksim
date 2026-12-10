@@ -115,10 +115,11 @@ The smoke test runs the real app in the iOS Simulator and drives it like a user 
 
 The flow lives in `e2e/smoke.ad` and is run by `scripts/smoke.sh`. It uses `agent-device`, which finds elements by their accessibility labels.
 
-**Setup (once):**
+**Setup (once).** Since agent-device 0.22.0, running `.ad` scripts needs its replay plugin:
 
 ```bash
 npm install -g agent-device
+agent-device plugins add @agent-device/replay
 ```
 
 **Run locally** (with the iOS Simulator booted and the app installed or running):

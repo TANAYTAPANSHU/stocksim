@@ -54,8 +54,11 @@ jobs:
       - name: Install app on simulator
         run: xcrun simctl install "$SIM_UDID" StockSim/ios/build/Build/Products/Release-iphonesimulator/StockSim.app
 
+      # Since agent-device 0.22.0, running .ad scripts needs the replay plugin.
       - name: Install agent-device
-        run: npm install -g agent-device
+        run: |
+          npm install -g agent-device
+          agent-device plugins add @agent-device/replay
 
       - name: Run smoke test
         working-directory: StockSim
